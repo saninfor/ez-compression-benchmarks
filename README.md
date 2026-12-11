@@ -72,6 +72,39 @@ Types with at least 5 files. All 83 types (1000 files) are in [`data/results-by-
 
 These two compressors only cover part of the data, so they are compared only on files of their own niche, and the percentages are **not** comparable with the table above. In genomics, the "equivalent" row keeps the same content but does not return a byte-identical compressed file; the "byte-exact" row does.
 
+## A public reference: the Silesia corpus
+
+![Silesia corpus: five compressors](charts/silesia.svg)
+
+[Silesia](https://sun.aei.polsl.pl/~sdeor/corpus/) is a public compression corpus created by Sebastian Deorowicz (Silesian University of Technology): 12 files of different kinds, 202 MB, which anyone can download and repeat. It is mostly text, databases, source code and executables, a kind of data where well-tuned general-purpose compressors are very strong, so this is a **tougher test** than the sets above. EZ finishes ahead overall (about 5% smaller than 7-Zip) and has the smallest file in 6 of 12 (`dickens`, `mr`, `ooffice`, `reymont`, `webster`, `x-ray`), although `ooffice` and `reymont` are ties within 0.1%. On six files (`mozilla`, `nci`, `osdb`, `samba`, `sao`, `xml`) 7-Zip or Brotli are ahead, by 0.1% to 22%.
+
+| File | Content | Original | EZ | 7-Zip | Brotli | Zopfli | zstd | EZ vs best other |
+|---|---|--:|--:|--:|--:|--:|--:|--:|
+| `dickens` | English text (works of Dickens) | 9.7 MB | **22.4%** | 27.8% | 27.7% | 36.0% | 28.0% | -19.3% |
+| `mozilla` | Executables and libraries (tar) | 48.8 MB | 26.7% | **26.1%** | 27.1% | 35.8% | 29.2% | +2.6% |
+| `mr` | MRI scan (medical image) | 9.5 MB | **23.3%** | 27.6% | 28.3% | 34.6% | 30.9% | -15.3% |
+| `nci` | Chemical structure database | 32.0 MB | 5.5% | 5.2% | **4.5%** | 8.2% | 4.8% | +22.1% |
+| `ooffice` | Office suite library (DLL) | 5.9 MB | **39.4%** | 39.4% | 40.3% | 48.6% | 42.2% | ≈ tie |
+| `osdb` | MySQL benchmark database | 9.6 MB | 28.6% | 28.3% | **27.9%** | 35.8% | 30.4% | +2.3% |
+| `reymont` | Polish book (PDF) | 6.3 MB | **19.9%** | **19.9%** | 20.1% | 25.5% | 20.4% | ≈ tie |
+| `samba` | Source code (tar) | 20.6 MB | 17.9% | **17.4%** | 17.4% | 23.6% | 18.0% | +2.7% |
+| `sao` | Star catalogue (binary) | 6.9 MB | 60.9% | **60.9%** | 63.2% | 72.3% | 69.0% | +0.1% |
+| `webster` | Reference book (HTML) | 39.5 MB | **16.7%** | 20.2% | 20.3% | 27.8% | 20.4% | -17.4% |
+| `x-ray` | X-ray (medical image) | 8.1 MB | **44.6%** | 52.9% | 55.3% | 67.8% | 60.8% | -15.6% |
+| `xml` | Collection of XML files | 5.1 MB | 8.5% | 8.5% | **8.1%** | 11.7% | 8.4% | +5.6% |
+
+**Speed on the same files** (totals for the 12 files, one compressor at a time):
+
+| Compressor | Final size | Compression | Compression speed | Decompression | Decompression speed |
+|---|--:|--:|--:|--:|--:|
+| **EZ** | 21.81% | 1.1 min | 3.0 MB/s | 5.7 s | 35 MB/s |
+| 7-Zip | 23.01% | 34.9 s | 5.8 MB/s | 1.6 s | 127 MB/s |
+| Brotli | 23.39% | 5.3 min | 0.6 MB/s | 1.3 s | 150 MB/s |
+| zstd | 24.77% | 1.2 min | 2.9 MB/s | 0.5 s | 422 MB/s |
+| Zopfli | 30.53% | 10.4 min | 0.3 MB/s | 2.6 s | 77 MB/s |
+
+*Final size over original size, lower is better; the smallest of each row is in bold. 7-Zip `-mx9` (multithreaded), Brotli `-q 11`, Zopfli `--i15`, zstd `--ultra -22` (one thread). EZ restoration verified byte for byte (SHA-256) on all 12 files, as were the other tools: 60 of 60 runs exact.*
+
 ## The trade-off: speed
 
 EZ is built for **cold archive, long-term backup and distribution**: you compress once, and save space for the whole retention period. Compression is slower than the fastest general-purpose tools, and decompression is slower than every other compressor in the table.
