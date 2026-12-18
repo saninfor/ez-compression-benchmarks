@@ -97,7 +97,7 @@ These two compressors only cover part of the data, so they are compared only on 
 
 | Compressor | Final size | Compression | Compression speed | Decompression | Decompression speed |
 |---|--:|--:|--:|--:|--:|
-| **EZ** | 21.81% | 1.1 min | 3.0 MB/s | 5.7 s | 35 MB/s |
+| **EZ (default mode)** | 21.81% | 1.1 min | 3.0 MB/s | 5.7 s | 35 MB/s |
 | 7-Zip | 23.01% | 34.9 s | 5.8 MB/s | 1.6 s | 127 MB/s |
 | Brotli | 23.39% | 5.3 min | 0.6 MB/s | 1.3 s | 150 MB/s |
 | zstd | 24.77% | 1.2 min | 2.9 MB/s | 0.5 s | 422 MB/s |
@@ -107,13 +107,15 @@ These two compressors only cover part of the data, so they are compared only on 
 
 ## The trade-off: speed
 
-EZ is built for **cold archive, long-term backup and distribution**: you compress once, and save space for the whole retention period. Compression is slower than the fastest general-purpose tools, and decompression is slower than every other compressor in the table.
+EZ is built for **cold archive, long-term backup and distribution**: you compress once, and save space for the whole retention period. In compression EZ is faster than Brotli, Zopfli and zstd on this set, and slower than 7-Zip and OpenZL. Decompression is slower than every other compressor in the table.
 
-Measured on a separate 217-file corpus (2.0 GiB), each compressor running alone on the machine, one file at a time (AMD Ryzen 9 5900X (12 cores), 64 GB RAM, Windows 11). **Every file was restored and compared byte for byte.**
+Measured on December 17, 2026 on a separate 217-file corpus (2.0 GiB), each compressor running alone on the machine, one file at a time (AMD Ryzen 9 5900X (12 cores), 64 GB RAM, Windows 11). **Every file was restored and compared byte for byte.**
+
+**About the EZ row.** EZ has a fast operating mode that writes the same file format; the times below were measured in it. The sizes in the rest of this page come from the default mode, which works longer. On the timed corpus the fast mode produced files less than 0.1% larger and compressed about 1.9 times faster than the default mode, so treat the table as the speed of the fast mode and the sizes as those of the default mode.
 
 | Compressor | Compression time | Compression speed | Decompression time | Decompression speed |
 |---|--:|--:|--:|--:|
-| **EZ** | 9.7 min | 3.5 MB/s | 1.5 min | 23 MB/s |
+| **EZ (fast mode)** | 5.6 min | 6.1 MB/s | 1.4 min | 25 MB/s |
 | 7-Zip | 2.9 min | 11.6 MB/s | 0.4 min | 76 MB/s |
 | Brotli | 1.0 h | 0.5 MB/s | 0.2 min | 160 MB/s |
 | Zopfli | 59.3 min | 0.6 MB/s | 0.3 min | 113 MB/s |
