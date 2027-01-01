@@ -9,7 +9,7 @@
 
 ![EZ against six compressors: final size as percentage of the original](charts/overall.svg)
 
-**689 real files, 79 formats, 33.2 GiB.** EZ ends at **62.0%** of the original size; the best of the five other compressors ends at 73.9%, a gain of **16%**. EZ produced the smallest output in **592 of 689 files**.
+**689 real files, 79 formats, 33.2 GiB.** EZ ends at **61.9%** of the original size; the best of the five other compressors ends at 73.9%, a gain of **16%**. EZ produced the smallest output in **593 of 689 files**.
 
 ## Where the gains are
 
@@ -22,11 +22,11 @@
 | Other binary data | 6 | 0.1 GiB | **25.6%** | 26.4% | 29.3% | 37.5% | 32.2% | 38.2% |
 | Medical imaging | 161 | 4.0 GiB | **28.4%** | 38.1% | 39.5% | 41.4% | 39.6% | 42.0% |
 | Geospatial and 3D | 142 | 2.8 GiB | **61.7%** | 78.0% | 78.9% | 82.0% | 79.8% | 82.1% |
-| Documents | 17 | 0.1 GiB | **62.6%** | 94.8% | 94.4% | 95.8% | 94.8% | 96.3% |
-| Images | 142 | 5.3 GiB | **73.5%** | 83.1% | 82.8% | 88.2% | 85.7% | 88.8% |
+| Documents | 17 | 0.1 GiB | **61.9%** | 94.8% | 94.4% | 95.8% | 94.8% | 96.3% |
+| Images | 142 | 5.3 GiB | **73.4%** | 83.1% | 82.8% | 88.2% | 85.7% | 88.8% |
 | AI models | 46 | 14.1 GiB | **78.2%** | 86.1% | 85.9% | 86.0% | 86.9% | 86.6% |
 | Audio | 50 | 1.9 GiB | **83.3%** | 91.8% | 91.4% | 94.7% | 93.9% | 94.7% |
-| **All files** | **689** | **33.2 GiB** | **62.0%** | 73.9% | 74.3% | 76.4% | 75.2% | 76.8% |
+| **All files** | **689** | **33.2 GiB** | **61.9%** | 73.9% | 74.3% | 76.4% | 75.2% | 76.8% |
 
 *Final size over original size, lower is better. Compression ratio only; "—" = not measured for that group.*
 
@@ -40,7 +40,7 @@
 | `.h5` | Scientific data | 5 | **20.2%** | 37.0% (7-Zip) | 45% |
 | `.shx` | Geospatial and 3D | 26 | **10.5%** | 18.9% (7-Zip) | 44% |
 | `.aif` | Audio | 10 | **34.4%** | 54.2% (7-Zip) | 37% |
-| `.pdf` | Documents | 17 | **62.6%** | 94.4% (Brotli) | 34% |
+| `.pdf` | Documents | 17 | **61.9%** | 94.4% (Brotli) | 34% |
 | `.dpx` | Images | 25 | **7.3%** | 10.9% (7-Zip) | 33% |
 | `.shp` | Geospatial and 3D | 27 | **14.8%** | 21.0% (7-Zip) | 30% |
 | `.tif` | Geospatial and 3D / Images | 106 | **58.6%** | 83.0% (Brotli) | 29% |
